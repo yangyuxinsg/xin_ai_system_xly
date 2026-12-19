@@ -1,0 +1,44 @@
+{
+  "compilerOptions": {
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    }
+  },
+  "_buildId": "id_MC81OmFIVnBZMlhsdktEbXRLcmxqWm82YjNVelV3PT06YTA0MTM0NTk=",
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts"
+  ],
+  "_deployId": "id_MS81OmFIVnBZMlhsdktEbXRLcmxqWm82YjNVelV3PT06YTA0MTM0NTk=",
+  "exclude": [
+    "node_modules"
+  ],
+  "_releaseId": "id_Mi81OmFIVnBZMlhsdktEbXRLcmxqWm82YjNVelV3PT06YTA0MTM0NTk=",
+  "_versionId": "id_My81OmFIVnBZMlhsdktEbXRLcmxqWm82YjNVelV3PT06YTA0MTM0NTk=",
+  "_buildHash": "NC81OmFIVnBZMlhsdktEbXRLcmxqWm82YjNVelV3PT06YTA0MTM0NTk="
+}

@@ -8,3 +8,25 @@ wheels/
 
 # Virtual environments
 .venv
+
+# 环境变量与密钥（绝对不能提交）
+.env
+.env.*
+*.env
+.env_back
+**/.env
+**/.env.*
+
+# 前端依赖与构建产物
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+out/
+*.tsbuildinfo
+
+# 日志与临时文件
+*.log
+logs/
+.DS_Store
+Thumbs.db
