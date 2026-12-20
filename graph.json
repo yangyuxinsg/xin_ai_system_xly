@@ -1,0 +1,12 @@
+{
+  "dependencies": [
+    "."
+  ],
+  "graphs": {
+    "api_agent": {
+      "path": "./backend/app/agents/api/agent.py:agent"
+    }
+  },
+  "env": ".env",
+  "image_distro": "wolfi"
+}

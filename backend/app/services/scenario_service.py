@@ -55,14 +55,14 @@ class ScenarioService:
 
         # 查询总数
         count_query = select(func.count()).select_from(
-            select(TestScenario).where(TestScenario.project_id == project_id)
+            select(TestScenario).where(TestScenario.project_id == project_id).subquery()
         )
         if status:
             count_query = select(func.count()).select_from(
                 select(TestScenario).where(
                     TestScenario.project_id == project_id,
                     TestScenario.status == status
-                )
+                ).subquery()
             )
 
         count_result = await self.db.execute(count_query)
@@ -107,7 +107,7 @@ class ScenarioService:
         """创建场景"""
         # 生成标识符
         count_query = select(func.count()).select_from(
-            select(TestScenario).where(TestScenario.project_id == project_id)
+            select(TestScenario).where(TestScenario.project_id == project_id).subquery()
         )
         count_result = await self.db.execute(count_query)
         scenario_count = count_result.scalar() or 0
