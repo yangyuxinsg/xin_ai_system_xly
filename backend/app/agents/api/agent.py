@@ -22,7 +22,7 @@ from typing import AsyncIterator, Callable, TYPE_CHECKING
 # pylint: disable  MC80OmFIVnBZMlhsdktEbXRLcmxqWm82WmxvMGVBPT06ZGZjYzJmYTQ=
 
 from deepagents import create_deep_agent as create_agent
-from deepagents.backends import FilesystemBackend
+from deepagents.backends import FilesystemBackend, LocalShellBackend, CompositeBackend
 from deepagents.middleware import SkillsMiddleware
 from langchain.agents.middleware import AgentMiddleware, ModelRequest, ModelResponse
 from langchain.chat_models import init_chat_model
@@ -45,6 +45,16 @@ skills_backend = FixedFilesystemBackend(root_dir=skills_root, virtual_mode=True)
 
 workspace_root = Path(settings.api_workspace_root).resolve()
 workspace_backend = FixedFilesystemBackend(root_dir=workspace_root, virtual_mode=True)
+
+shell_backend=LocalShellBackend(root_dir=workspace_root, virtual_mode=True)
+
+composite_backend=CompositeBackend(
+    default=shell_backend,
+    routes={
+        '/skills': skills_backend,
+        '/': workspace_backend,
+    }
+)
 
 
 # =============================================================================
@@ -283,8 +293,9 @@ async def make_agent() -> AsyncIterator[Pregel]:
     """
     # 创建中间件
     context_middleware = APIContextInjectionMiddleware()
+    #before_agent SkillsMiddleware 中间件从 backend 的 /skills/ 目录扫描所有 SKILL.md 文件
     skills_middleware = SkillsMiddleware(
-        backend=skills_backend,
+        backend=composite_backend,
         sources=["/skills/"]  # skills 目录包含所有技能子目录
     )
     all_tools = get_local_tools()
@@ -295,7 +306,7 @@ async def make_agent() -> AsyncIterator[Pregel]:
         tools=all_tools,
         system_prompt=SYSTEM_PROMPT,
         middleware=[skills_middleware, context_middleware],
-        backend=workspace_backend,
+        backend=composite_backend,
         context_schema=APIAgentContext,
     )
 

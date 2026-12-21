@@ -135,9 +135,9 @@ class Settings(BaseSettings):
     perf_skills_root: str = "backend/app/agents/perf/agent_skills"
 
     # 接口测试工作目录配置
-    api_workspace_root: str = "C:/Users/65132/Desktop/workspace/testing/ai-test-management/backend/workspace/api"
-    api_mcp_root: str = "backend/mcp/api"
-    api_skills_root: str = "C:/Users/65132/Desktop/workspace/testing/ai-test-management/backend/workspace/api"
+    api_workspace_root: str = "D:/AI/xin_ai_system_xly/backend/workspace/api"
+    # api_mcp_root: str = "backend/mcp/api"
+    api_skills_root: str = "D:/AI/xin_ai_system_xly/.qwen/api"
 
     # UI 测试工作目录配置
     # ui_workspace_root: str = "backend/app/agents/ui/workspace"
