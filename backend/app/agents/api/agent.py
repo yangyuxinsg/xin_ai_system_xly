@@ -30,6 +30,7 @@ from langchain_mcp_adapters.client import MultiServerMCPClient
 from langchain_mcp_adapters.tools import load_mcp_tools
 from langgraph.pregel import Pregel
 
+from app.agents.api.gitnexus_tools import gitnexus_tools
 from app.agents.api.tool_registry import get_local_tools
 from app.config.settings import settings
 from app.utils.filesystem import FixedFilesystemBackend
@@ -298,7 +299,7 @@ async def make_agent() -> AsyncIterator[Pregel]:
         backend=composite_backend,
         sources=["/skills/"]  # skills 目录包含所有技能子目录
     )
-    all_tools = get_local_tools()
+    all_tools = get_local_tools()+gitnexus_tools
 
     # 创建智能体
     api_agent = create_agent(

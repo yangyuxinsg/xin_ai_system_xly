@@ -137,7 +137,7 @@ class Settings(BaseSettings):
     # 接口测试工作目录配置
     api_workspace_root: str = "D:/AI/xin_ai_system_xly/backend/workspace/api"
     # api_mcp_root: str = "backend/mcp/api"
-    api_skills_root: str = "D:/AI/xin_ai_system_xly/.qwen/api"
+    api_skills_root: str = "D:/AI/xin_ai_system_xly/.qwen/skills/api"
 
     # UI 测试工作目录配置
     # ui_workspace_root: str = "backend/app/agents/ui/workspace"
@@ -146,9 +146,9 @@ class Settings(BaseSettings):
 # noqa  My80OmFIVnBZMlhsdktEbXRLcmxqWm82Y21SeFJ3PT06ZWU1MTEyNzY=
 
     # Web 测试工作目录配置
-    web_workspace_root: str = "C:/Users/65132/Desktop/workspace/testing/ai-test-management/backend/workspace/web"
-    web_mcp_root: str = "backend/mcp/web"
-    web_skills_root: str = "C:/Users/65132/Desktop/workspace/testing/ai-test-management/backend/workspace/web"
+    web_mcp_workspace_root: str = "D:/AI/xin_ai_system_xly/backend/workspace/web_mcp"
+    web_mcp_root: str = "D:/AI/xin_ai_system_xly/backend/mcp/web"
+    web_mcp_skills_root: str = "D:/AI/xin_ai_system_xly/.qwen/skills/web_mcp"
 
     # Web Chrome 测试工作目录配置
     web_chrome_workspace_root: str = "C:/Users/65132/Desktop/workspace/testing/ai-test-management/backend/workspace/web_chrome"

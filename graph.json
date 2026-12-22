@@ -5,6 +5,9 @@
   "graphs": {
     "api_agent": {
       "path": "./backend/app/agents/api/agent.py:agent"
+    },
+    "web_agent": {
+      "path": "./backend/app/agents/web_mcp/agent.py:agent"
     }
   },
   "env": ".env",
