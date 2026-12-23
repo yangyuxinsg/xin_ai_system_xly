@@ -18,6 +18,7 @@ import {
   Home,
   Database,
   Globe,
+  ShieldAlert,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -61,6 +62,11 @@ export function Sidebar({
       title: t("nav.webTests"),
       href: "/web-tests",
       icon: Globe,
+    },
+    {
+      title: t("nav.pentests"),
+      href: "/pentests",
+      icon: ShieldAlert,
     },
     {
       title: t("nav.testRuns"),

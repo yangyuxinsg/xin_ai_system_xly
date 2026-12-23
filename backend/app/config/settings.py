@@ -145,6 +145,16 @@ class Settings(BaseSettings):
     # ui_skills_root: str = "backend/app/agents/ui/workspace"
 # noqa  My80OmFIVnBZMlhsdktEbXRLcmxqWm82Y21SeFJ3PT06ZWU1MTEyNzY=
 
+    # 渗透测试工作目录配置
+    security_workspace_root: str = "D:/AI/xin_ai_system_xly/backend/workspace/security"
+    security_skills_root: str = "D:/AI/xin_ai_system_xly/.qwen/skills/security"
+
+    # 后端管理 API 地址（供智能体工具通过 HTTP 调用管理接口）
+    backend_api_url: str = "http://localhost:8000"
+
+    # AntV 图表 MCP（@antv/mcp-server-chart）配置，可选
+    antv_api_key: Optional[str] = None
+
     # Web 测试工作目录配置
     web_mcp_workspace_root: str = "D:/AI/xin_ai_system_xly/backend/workspace/web_mcp"
     web_mcp_root: str = "D:/AI/xin_ai_system_xly/backend/mcp/web"

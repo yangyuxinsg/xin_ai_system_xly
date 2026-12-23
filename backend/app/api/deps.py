@@ -25,6 +25,7 @@ from app.services.test_result_service import TestResultService
 from app.services.test_plan_service import TestPlanService
 from app.services.api_test_service import APITestService
 from app.services.web_function_service import WebFunctionService
+from app.services.pentest_service import PentestReportService
 from app.schemas.pagination import PaginationParams
 from app.config.database import get_mongodb
 # pragma: no cover  MC80OmFIVnBZMlhsdktEbXRLcmxqWm82Y2pkVE13PT06ZWY1MzM2YmU=
@@ -98,6 +99,13 @@ async def get_web_function_service(
     return WebFunctionService(db)
 
 
+async def get_pentest_report_service(
+    db: AsyncSession = Depends(get_db),
+) -> PentestReportService:
+    """获取渗透测试报告服务实例"""
+    return PentestReportService(db)
+
+
 def get_pagination_params(
     p: int = Query(
         default=1,
@@ -132,6 +140,7 @@ TestResultServiceDep = Annotated[TestResultService, Depends(get_test_result_serv
 TestPlanServiceDep = Annotated[TestPlanService, Depends(get_test_plan_service)]
 APITestServiceDep = Annotated[APITestService, Depends(get_api_test_service)]
 WebFunctionServiceDep = Annotated[WebFunctionService, Depends(get_web_function_service)]
+PentestReportServiceDep = Annotated[PentestReportService, Depends(get_pentest_report_service)]
 PaginationDep = Annotated[PaginationParams, Depends(get_pagination_params)]
 DbSessionDep = Annotated[AsyncSession, Depends(get_db)]
 

@@ -8,6 +8,9 @@
     },
     "web_agent": {
       "path": "./backend/app/agents/web_mcp/agent.py:agent"
+    },
+    "security_agent": {
+      "path": "./backend/app/agents/security/agent.py:agent"
     }
   },
   "env": ".env",

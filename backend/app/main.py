@@ -39,6 +39,7 @@ from app.models.configuration import Configuration
 from app.models.test_plan import TestPlan
 from app.models.api_test import APITest, APITestRun, APITestResult
 from app.models.api_endpoint import APIEndpoint
+from app.models.pentest_report import PentestReport
 
 # Import scenario models LAST (they depend on projects, folders, users, api_endpoints)
 from app.models.test_scenario import (
